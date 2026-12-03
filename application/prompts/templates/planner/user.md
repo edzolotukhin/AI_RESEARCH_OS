@@ -61,7 +61,10 @@ Do not assign executors or define runtime workflow tasks.
   Registry; use exact text only for `legacy_text_v1` snapshots.
 - Consolidate related objectives instead of creating one question per objective.
 - Define concrete information needs for each major question within the configured limits.
-- For every information need, define an `evidence_expectation` that states what evidence must establish before the need can be considered answered.
+- For every ACQUIRED information need, define an `evidence_expectation` that
+  states what evidence must establish before the need can be considered
+  answered. DERIVED and OUTPUT needs must omit this field and must instead
+  declare their dependencies and explicit derivation/output contract.
 - Align deliverable_plan with brief deliverables where provided.
 - Use the brief language unless otherwise specified.
 - Return compact JSON only; no prose outside the JSON object.

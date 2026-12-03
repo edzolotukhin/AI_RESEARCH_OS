@@ -105,11 +105,14 @@ Requirements:
 - {planner_compact_instruction}
 - `source_strategy`, `analysis_plan`, and `deliverable_plan` must be non-empty lists within the limits above.
 - `priority` must be an integer from 1 (highest) to 5 (lowest).
-- Every information need must include a valid `evidence_expectation` quality contract.
+- Every ACQUIRED information need must include a valid `evidence_expectation`
+  quality contract. DERIVED and OUTPUT information needs must omit
+  `evidence_expectation`; their source requirements come from their explicit
+  dependencies and derivation/output contract.
 - `evidence_expectation.nature` must be exactly `quantitative`, `qualitative`, or `mixed`.
 - `evidence_expectation.required_aspects` must be a non-empty list of stable snake_case identifiers naming answer dimensions the evidence must establish. Do not use numeric evidence-count thresholds as a substitute.
 - `requires_quantitative_evidence` must be a boolean. Omit `minimum_independent_sources` unless a specific integer >= 1 is justified.
-- An empty, null, or missing `evidence_expectation` is invalid.
+- An empty or null `evidence_expectation` is invalid when the field is present.
 For a `DERIVED` information need, `max_inputs` is the maximum number of input
 Evidence/Findings, not a period count. `required_periods` is the ordered set
 of mandatory annual observation years and may be longer than `max_inputs` when

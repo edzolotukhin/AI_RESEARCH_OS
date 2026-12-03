@@ -15,6 +15,20 @@ from domain.workflow_run import WorkflowRun
 from runtime.workflow_context import WorkflowContext
 
 
+def test_planner_templates_do_not_require_evidence_expectation_for_derived_needs():
+    from pathlib import Path
+
+    system = Path("application/prompts/templates/planner/system.md").read_text()
+    user = Path("application/prompts/templates/planner/user.md").read_text()
+
+    assert "Every ACQUIRED information need must include" in system
+    assert "DERIVED and OUTPUT information needs must omit" in system
+    assert "For every ACQUIRED information need, define" in user
+    assert "DERIVED and OUTPUT needs must omit" in user
+    assert "Every information need must include a valid `evidence_expectation`" not in system
+    assert "For every information need, define an `evidence_expectation`" not in user
+
+
 def test_build_returns_prompt():
 
     template_loader = Mock()
