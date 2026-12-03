@@ -32,6 +32,18 @@ RESEARCH_DESIGN_PAYLOAD_SCHEMA = """
         "required_periods": ["explicit observation period"],
         "geography": "explicit observation geography"
       },
+      "derivation": {
+        "version": "derivation-v1",
+        "operation_type": "YEAR_OVER_YEAR_ABSOLUTE_CHANGE|YEAR_OVER_YEAR_PERCENT_CHANGE|CUMULATIVE_ABSOLUTE_CHANGE|CUMULATIVE_PERCENT_CHANGE|TREND_CHARACTERIZATION|CROSS_SOURCE_COMPARISON|LIMITATION_SYNTHESIS",
+        "metric": "explicit metric",
+        "input_unit": "explicit input unit",
+        "geography": "explicit calculation geography",
+        "required_periods": ["YYYY", "YYYY"],
+        "decimal_places": 6,
+        "max_inputs": 1,
+        "max_provider_attempts": 1,
+        "method": "explicit bounded method for semantic operations"
+      },
       "evidence_expectation": {
         "nature": "quantitative|qualitative|mixed",
         "required_aspects": ["stable_snake_case_identifier"],
@@ -99,6 +111,11 @@ Allowed operations are YEAR_OVER_YEAR_ABSOLUTE_CHANGE, YEAR_OVER_YEAR_PERCENT_CH
 CUMULATIVE_ABSOLUTE_CHANGE, CUMULATIVE_PERCENT_CHANGE, TREND_CHARACTERIZATION,
 CROSS_SOURCE_COMPARISON and LIMITATION_SYNTHESIS.
 Semantic operations require an explicit method. Calculation periods are ordered years.
+For every deterministic calculation and TREND_CHARACTERIZATION, required_periods
+must contain at least two explicit years from the Brief timeframe or the
+authoritative source requirement. YEAR_OVER_YEAR operations require consecutive
+years. Never place calculation years only in evidence_coverage: they belong in
+derivation.required_periods for DERIVED needs.
 OUTPUT declares dependencies and may declare output_format "table" or "chart".
 DERIVED and OUTPUT can omit evidence_expectation and evidence_coverage.
 Dependencies must reference current Information Need IDs and form an acyclic graph.
