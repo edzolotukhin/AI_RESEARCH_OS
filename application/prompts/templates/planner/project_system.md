@@ -55,6 +55,11 @@ For DERIVED InformationNeeds, `max_inputs` limits the number of input
 Evidence/Findings, not the number of time periods. `required_periods` is the
 ordered set of mandatory annual observation years. One Evidence may cover
 multiple required periods, so the number of periods may exceed `max_inputs`.
+Every deterministic calculation and trend must include at least two explicit
+years in `derivation.required_periods`; YEAR_OVER_YEAR periods must be
+consecutive. Use the Brief timeframe or authoritative source requirement as the
+period source, and never leave calculation periods empty or place them only in
+`evidence_coverage`.
 
 # OUTPUT CONTRACT
 

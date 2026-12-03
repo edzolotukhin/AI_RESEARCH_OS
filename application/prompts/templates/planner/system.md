@@ -117,6 +117,11 @@ For a `DERIVED` information need, `max_inputs` is the maximum number of input
 Evidence/Findings, not a period count. `required_periods` is the ordered set
 of mandatory annual observation years and may be longer than `max_inputs` when
 one input source contains multiple years.
+- A deterministic calculation or trend must declare at least two explicit
+  `required_periods` in `derivation`; YEAR_OVER_YEAR periods must be consecutive.
+- Copy the applicable years from the Brief timeframe or authoritative source
+  requirement into `derivation.required_periods`; do not leave them empty and do
+  not put calculation periods only in `evidence_coverage`.
 - Use high-level source types only (e.g. official statistics, company reports, industry associations, regulator/government, reputable media, academic research).
 - Do not include search queries, URLs, or executor IDs.
 - Treat the explicit Market field as the authoritative final canonical subject.
